@@ -1,0 +1,10 @@
+import { PageHeader } from "@/components/admin/page-header";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { hasSupabaseConfig } from "@/lib/env";
+
+type Log = { id: number; lookup_method: string; outcome: string; created_at: string };
+export default async function LogsPage() {
+  let logs: Log[] = [];
+  if (hasSupabaseConfig()) { const supabase = await createSupabaseServerClient(); const { data } = await supabase.from("verification_logs").select("id, lookup_method, outcome, created_at").order("created_at", { ascending: false }).limit(100); logs = (data ?? []) as Log[]; }
+  return <><PageHeader title="Verification logs" description="Privacy-minimized activity records for audit, operations and abuse monitoring." /><div className="mt-7 grid gap-4 sm:grid-cols-3">{[["Total shown", logs.length], ["Successful", logs.filter((l) => l.outcome === "verified").length], ["Not found", logs.filter((l) => l.outcome === "not_found").length]].map(([label, value]) => <div className="surface p-5" key={String(label)}><p className="text-sm text-[#5c6980]">{label}</p><p className="mt-2 text-3xl font-bold text-[#0b1f3a]">{value}</p></div>)}</div><div className="surface mt-5 overflow-x-auto"><table className="w-full min-w-[620px] text-left"><thead className="border-b border-[#dfe5ee] bg-[#f7f9fc]"><tr>{["Timestamp", "Method", "Outcome"].map((h) => <th className="px-5 py-4 text-sm font-semibold text-[#5c6980]" key={h}>{h}</th>)}</tr></thead><tbody className="divide-y divide-[#e4e9f0]">{logs.map((log) => <tr key={log.id}><td className="px-5 py-4 text-sm">{new Date(log.created_at).toLocaleString("en-IN")}</td><td className="px-5 py-4 text-sm capitalize">{log.lookup_method.replace("_", " ")}</td><td className="px-5 py-4 text-sm font-semibold capitalize">{log.outcome.replace("_", " ")}</td></tr>)}{logs.length === 0 && <tr><td colSpan={3} className="px-5 py-14 text-center text-[#6c7890]">No connected verification activity is available.</td></tr>}</tbody></table></div></>;
+}

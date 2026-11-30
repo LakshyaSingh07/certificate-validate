@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { ResetForm } from "@/components/admin/reset-form";
+export default function ForgotPasswordPage() { return <main className="grid min-h-[calc(100vh-36px)] place-items-center bg-[#f3f6fb] p-5"><div className="surface shadow-soft w-full max-w-md p-8"><h1 className="text-3xl font-bold text-[#0b1f3a]">Reset password</h1><p className="mt-3 leading-7 text-[#5c6980]">For privacy, the response is identical whether or not an account exists.</p><ResetForm /><Link className="mt-5 inline-block text-sm font-semibold text-[#155eef]" href="/admin/login">Back to sign in</Link></div></main>; }

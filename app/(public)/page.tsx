@@ -1,0 +1,14 @@
+import { BadgeCheck, QrCode, Search } from "lucide-react";
+import { QrScanner } from "@/components/public/qr-scanner";
+import { VerifyIdForm } from "@/components/public/verify-id-form";
+import { Faq } from "@/components/public/faq";
+import { Hero } from "@/components/public/hero";
+
+export default function HomePage() {
+  return <>
+    <Hero />
+    <section id="verify" className="scroll-mt-28 py-12 md:-mt-2 md:py-16"><div className="container-page"><div className="grid gap-6 lg:grid-cols-2"><article className="surface shadow-soft p-6 sm:p-8"><div className="flex items-start gap-4"><span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#eaf2ff] text-[#155eef]"><Search /></span><div><h2 className="text-xl font-bold text-[#0b1f3a]">Verify with Certificate ID</h2><p className="mt-1 text-sm leading-6 text-[#5c6980]">Fast, precise lookup using the ID printed on the certificate.</p></div></div><VerifyIdForm /></article><article className="surface shadow-soft p-6 sm:p-8"><div className="flex items-start gap-4"><span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#eaf2ff] text-[#155eef]"><QrCode /></span><div><h2 className="text-xl font-bold text-[#0b1f3a]">Scan QR Code</h2><p className="mt-1 text-sm leading-6 text-[#5c6980]">Use your camera or select a QR image from this device.</p></div></div><QrScanner /></article></div></div></section>
+    <section id="how-it-works" className="scroll-mt-24 bg-[#0b1f3a] py-16 text-white"><div className="container-page"><div className="text-center"><p className="text-sm font-bold tracking-[0.16em] text-[#8eb5ff] uppercase">Simple verification</p><h2 className="mt-3 text-3xl font-bold">How it works</h2></div><div className="mt-10 grid gap-5 md:grid-cols-3">{[[Search, "Locate", "Find the Certificate ID or QR code printed on the internship certificate."], [QrCode, "Submit", "Enter the ID or scan the QR code using a secure verification method."], [BadgeCheck, "Compare", "Review the current record and compare it with the certificate presented."]].map(([Icon, title, copy]) => { const C = Icon as typeof Search; return <div className="rounded-2xl border border-white/15 bg-white/5 p-6" key={String(title)}><C className="text-[#8eb5ff]" /><h3 className="mt-5 text-xl font-semibold">{String(title)}</h3><p className="mt-2 leading-7 text-[#c7d1e2]">{String(copy)}</p></div>; })}</div></div></section>
+    <section className="py-16 md:py-20"><div className="container-page"><div className="text-center"><p className="text-sm font-bold tracking-[0.16em] text-[#155eef] uppercase">Help centre</p><h2 className="mt-3 text-3xl font-bold text-[#0b1f3a]">Frequently asked questions</h2><p className="mt-3 text-[#5c6980]">Clear answers about certificate verification and privacy.</p></div><Faq /></div></section>
+  </>;
+}
